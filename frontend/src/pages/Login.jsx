@@ -42,7 +42,7 @@ const Login = () => {
             <div className="h-12 w-12 bg-white rounded-2xl flex items-center justify-center shadow-[0_0_20px_rgba(255,255,255,0.3)] mb-4">
               <span className="text-black font-black text-xl italic">T</span>
             </div>
-            <h1 className="text-white text-3xl font-black tracking-tighter uppercase">Taskade <span className="text-blue-500">Clone</span></h1>
+            <h1 className="text-white text-3xl font-black tracking-tighter uppercase">Tasklyfe <span className="text-blue-500">flow</span></h1>
             <p className="text-gray-500 text-xs font-bold uppercase tracking-[0.2em] mt-2 italic">Productivity Reinvented</p>
           </div>
 

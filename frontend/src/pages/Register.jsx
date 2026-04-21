@@ -37,7 +37,7 @@ const Register = () => {
         <div className="w-full max-w-md">
           {/* Logo Section */}
           <div className="flex flex-col items-center mb-10">
-            <h1 className="text-white text-3xl font-black tracking-tighter uppercase">Join <span className="text-blue-500 text-4xl">.</span> Taskade</h1>
+            <h1 className="text-white text-3xl font-black tracking-tighter uppercase">Join <span className="text-blue-500 text-4xl">.</span> Tasklyfe</h1>
             <p className="text-gray-500 text-[10px] font-black uppercase tracking-widest mt-2">Start collaborating with AI power</p>
           </div>
 

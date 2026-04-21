@@ -210,7 +210,7 @@ const Dashboard = () => {
           <div className="h-9 w-9 bg-gradient-to-br from-indigo-600 to-blue-700 rounded-xl flex items-center justify-center shadow-sm shadow-indigo-200">
             <LayoutDashboard size={18} className="text-white" />
           </div>
-          <span className="font-extrabold text-lg tracking-tight text-gray-900">Taskade<span className="text-indigo-600">.</span></span>
+          <span className="font-extrabold text-lg tracking-tight text-gray-900">Tasklyfe<span className="text-indigo-600">.</span></span>
         </div>
 
         <div className="flex items-center gap-4 md:gap-6">
