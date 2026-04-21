@@ -2,10 +2,12 @@ import { useState } from 'react';
 import { useNavigate, Link } from 'react-router-dom';
 import API from '../api/axios';
 import toast, { Toaster } from 'react-hot-toast';
+import { Eye, EyeOff } from 'lucide-react'; // ✅ NAYA: Icons import kiye
 
 const Register = () => {
   const [formData, setFormData] = useState({ name: '', email: '', password: '' });
   const [isSubmitting, setIsSubmitting] = useState(false);
+  const [showPassword, setShowPassword] = useState(false); // ✅ NAYA: Password toggle state
   const navigate = useNavigate();
 
   const handleSubmit = async (e) => {
@@ -68,13 +70,23 @@ const Register = () => {
 
               <div className="space-y-2">
                 <label className="text-[10px] font-black text-gray-400 uppercase tracking-widest ml-1">Password</label>
-                <input 
-                  required 
-                  type="password" 
-                  placeholder="Min. 8 characters" 
-                  className="w-full bg-white/5 border border-white/10 p-4 rounded-2xl outline-none focus:bg-white/10 focus:border-blue-500/50 transition-all text-white font-medium"
-                  onChange={(e) => setFormData({ ...formData, password: e.target.value })}
-                />
+                {/* ✅ NAYA: Password field with toggle button */}
+                <div className="relative">
+                  <input 
+                    required 
+                    type={showPassword ? "text" : "password"} 
+                    placeholder="Min. 8 characters" 
+                    className="w-full bg-white/5 border border-white/10 p-4 pr-12 rounded-2xl outline-none focus:bg-white/10 focus:border-blue-500/50 transition-all text-white font-medium"
+                    onChange={(e) => setFormData({ ...formData, password: e.target.value })}
+                  />
+                  <button 
+                    type="button" 
+                    onClick={() => setShowPassword(!showPassword)}
+                    className="absolute right-4 top-1/2 -translate-y-1/2 text-gray-400 hover:text-white transition-colors focus:outline-none"
+                  >
+                    {showPassword ? <EyeOff size={18} /> : <Eye size={18} />}
+                  </button>
+                </div>
               </div>
 
               <button 
@@ -88,7 +100,7 @@ const Register = () => {
 
             <div className="mt-8 pt-8 border-t border-white/5 text-center">
               <p className="text-gray-400 text-sm font-medium">
-                Already using Taskade? {' '}
+                Already using Tasklyfe? {' '}
                 <Link to="/login" className="text-white font-black hover:text-blue-400 transition-colors uppercase text-xs ml-1">Sign In</Link>
               </p>
             </div>
