@@ -7,7 +7,7 @@ import {
   LayoutDashboard, Plus, Briefcase, 
   LogOut, ChevronRight, FolderPlus, Clock, Users,
   Calendar, CheckCircle2, Sparkles, Search, FileText, CheckSquare,
-  Bell, Activity, MessageSquare, Trash2 // ✅ Trash2 icon imported
+  Bell, Activity, MessageSquare, Trash2 
 } from 'lucide-react';
 
 const socket = io('http://localhost:5000'); 
@@ -147,12 +147,12 @@ const Dashboard = () => {
     }
   };
 
-  // ✅ NAYA: Function to Delete Single Activity
+  
   const handleDeleteActivity = async (workspaceId, activityId) => {
     try {
       await API.delete(`/workspaces/${workspaceId}/activities/${activityId}`);
       setGlobalActivities(prev => prev.filter(log => log._id !== activityId));
-      // Notify other teammates
+      
       socket.emit('log_dashboard_activity', workspaceId);
       toast.success('Activity removed');
     } catch (err) {
@@ -160,14 +160,14 @@ const Dashboard = () => {
     }
   };
 
-  // ✅ NAYA: Function to Clear All Activities
+  
   const handleClearAllActivities = async () => {
     if (!window.confirm("Are you sure you want to clear your entire Team Radar?")) return;
     const tid = toast.loading("Clearing radar...");
     try {
       await API.delete('/workspaces/activities/global/clear');
       setGlobalActivities([]);
-      // Notify all workspaces to clear radar
+      
       workspaces.forEach(ws => {
         socket.emit('log_dashboard_activity', ws._id);
       });
@@ -327,14 +327,14 @@ const Dashboard = () => {
 
         <div className="grid grid-cols-1 lg:grid-cols-4 gap-8">
           
-          {/* 🔔 LEFT SIDEBAR: Activity Radar */}
+          
           <div className="lg:col-span-1">
             <div className="bg-white rounded-[1.5rem] border border-gray-200/60 shadow-sm overflow-hidden flex flex-col h-[500px]">
               <div className="p-5 border-b border-gray-100 bg-gray-50/50 flex justify-between items-center shrink-0">
                 <h2 className="text-sm font-black text-gray-800 uppercase tracking-widest flex items-center gap-2">
                   <Bell size={16} className="text-orange-500" /> Team Radar
                 </h2>
-                {/* ✅ NAYA: Clear All Button */}
+                
                 {globalActivities.length > 0 && (
                   <button 
                     onClick={handleClearAllActivities}
@@ -367,7 +367,7 @@ const Dashboard = () => {
                         </div>
                         
                         <div className="bg-white border border-gray-100 p-3 rounded-xl shadow-sm group-hover:border-indigo-200 transition-colors relative">
-                          {/* ✅ NAYA: Individual Delete Button */}
+                          
                           <button 
                             onClick={() => handleDeleteActivity(log.workspaceId, log._id)}
                             className="absolute -top-2 -right-2 p-1.5 bg-white border border-gray-200 text-gray-400 hover:text-red-500 hover:border-red-200 hover:bg-red-50 rounded-lg opacity-0 group-hover:opacity-100 transition-all z-20 shadow-sm"
@@ -402,7 +402,7 @@ const Dashboard = () => {
             </div>
           </div>
 
-          {/* 📂 MIDDLE: Workspace Grid */}
+          
           <div className="lg:col-span-2">
             <div className="flex items-center justify-between mb-4">
               <h2 className="text-xl font-extrabold text-gray-800 tracking-tight flex items-center gap-2">
@@ -447,7 +447,7 @@ const Dashboard = () => {
             )}
           </div>
 
-          {/* 🎯 RIGHT: Global Tasks Widget */}
+          
           <div className="lg:col-span-1">
             <div className="bg-white rounded-[1.5rem] border border-gray-200/60 shadow-sm overflow-hidden flex flex-col h-[500px]">
               <div className="p-5 border-b border-gray-100 bg-gray-50/50 flex justify-between items-center shrink-0">
@@ -502,7 +502,7 @@ const Dashboard = () => {
         </div>
       </main>
 
-      {/* COMMAND PALETTE */}
+      
       {isSearchOpen && (
         <div className="fixed inset-0 bg-gray-900/60 backdrop-blur-md flex items-start justify-center pt-[10vh] p-4 z-50 animate-in fade-in duration-200">
           <div className="absolute inset-0" onClick={() => setIsSearchOpen(false)}></div>
@@ -569,7 +569,7 @@ const Dashboard = () => {
         </div>
       )}
 
-      {/* CREATE WORKSPACE MODAL */}
+      
       {showModal && (
         <div className="fixed inset-0 bg-gray-900/40 backdrop-blur-sm flex items-center justify-center p-4 z-50">
           <div className="bg-white p-8 md:p-10 rounded-[2rem] w-full max-w-md shadow-2xl animate-in zoom-in-95 duration-200 border border-gray-100">

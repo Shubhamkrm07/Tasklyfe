@@ -2,8 +2,7 @@ const Workspace = require('../models/Workspace');
 const User = require('../models/User');
 const Task = require('../models/Task'); 
 
-// ✅ Global Search (Command Palette)
-// @route   GET /api/workspaces/search?q=keyword
+
 exports.globalSearch = async (req, res) => {
   try {
     const query = req.query.q;
@@ -30,8 +29,7 @@ exports.globalSearch = async (req, res) => {
   }
 };
 
-// @desc    Get all workspaces for the logged-in user
-// @route   GET /api/workspaces
+
 exports.getUserWorkspaces = async (req, res) => {
   try {
     const workspaces = await Workspace.find({ 'members.user': req.user.id })
@@ -42,8 +40,7 @@ exports.getUserWorkspaces = async (req, res) => {
   }
 };
 
-// @desc    Get single workspace by ID
-// @route   GET /api/workspaces/:id
+
 exports.getWorkspaceById = async (req, res) => {
   try {
     const workspace = await Workspace.findById(req.params.id)
@@ -59,8 +56,7 @@ exports.getWorkspaceById = async (req, res) => {
   }
 };
 
-// @desc    Create a new workspace
-// @route   POST /api/workspaces
+
 exports.createWorkspace = async (req, res) => {
   try {
     const { name, description } = req.body;
@@ -86,8 +82,7 @@ exports.createWorkspace = async (req, res) => {
   }
 };
 
-// 📁 FUNCTION: Manually add a file or link to workspace resources
-// @route   POST /api/workspaces/:id/files
+
 exports.addManualFile = async (req, res) => {
   try {
     const { id } = req.params;
@@ -107,8 +102,7 @@ exports.addManualFile = async (req, res) => {
   }
 };
 
-// 📁 FUNCTION: Delete a file/link from workspace resources
-// @route   DELETE /api/workspaces/:id/files/:fileId
+
 exports.deleteFile = async (req, res) => {
   try {
     const { id, fileId } = req.params;
@@ -130,8 +124,7 @@ exports.deleteFile = async (req, res) => {
   }
 };
 
-// 📢 FUNCTION: Add Notice (Only Admin)
-// @route   POST /api/workspaces/:id/notices
+
 exports.addNotice = async (req, res) => {
   try {
     const { id } = req.params;
@@ -154,8 +147,7 @@ exports.addNotice = async (req, res) => {
   }
 };
 
-// 📢 FUNCTION: Delete Notice (Only Admin)
-// @route   DELETE /api/workspaces/:id/notices/:noticeId
+
 exports.deleteNotice = async (req, res) => {
   try {
     const { id, noticeId } = req.params;
@@ -180,8 +172,7 @@ exports.deleteNotice = async (req, res) => {
   }
 };
 
-// 👥 FUNCTION: Add/Invite a member to workspace
-// @route   POST /api/workspaces/:id/members
+
 exports.addMember = async (req, res) => {
   try {
     const { email, role } = req.body;
@@ -209,8 +200,7 @@ exports.addMember = async (req, res) => {
   }
 };
 
-// 👥 FUNCTION: Update a member's role (Admin Only)
-// @route   PUT /api/workspaces/:id/members/:memberId
+
 exports.updateMemberRole = async (req, res) => {
   try {
     const { id, memberId } = req.params;
@@ -236,8 +226,7 @@ exports.updateMemberRole = async (req, res) => {
   }
 };
 
-// 👥 FUNCTION: Kick/Remove a member (Admin Only)
-// @route   DELETE /api/workspaces/:id/members/:memberId
+
 exports.removeMember = async (req, res) => {
   try {
     const { id, memberId } = req.params;
@@ -263,8 +252,7 @@ exports.removeMember = async (req, res) => {
   }
 };
 
-// 🗑️ FUNCTION: Delete entire workspace (Admin Only)
-// @route   DELETE /api/workspaces/:id
+
 exports.deleteWorkspace = async (req, res) => {
   try {
     const workspace = await Workspace.findById(req.params.id);
@@ -282,8 +270,7 @@ exports.deleteWorkspace = async (req, res) => {
   }
 };
 
-// 🔔 FUNCTION: Get Global Activities for Dashboard Radar
-// @route   GET /api/workspaces/activities/global
+
 exports.getGlobalActivities = async (req, res) => {
   try {
     console.log("👉 [RADAR] Fetching activities for user:", req.user.id);
@@ -317,8 +304,7 @@ exports.getGlobalActivities = async (req, res) => {
   }
 };
 
-// 🔔 FUNCTION: Log a New Activity 
-// @route   POST /api/workspaces/:id/activities
+
 exports.logActivity = async (req, res) => {
   try {
     const { id } = req.params;
@@ -337,8 +323,7 @@ exports.logActivity = async (req, res) => {
   }
 };
 
-// 🗑️ ✅ NAYA FUNCTION: Delete Single Activity from Radar
-// @route   DELETE /api/workspaces/:id/activities/:activityId
+
 exports.deleteActivity = async (req, res) => {
   try {
     const { id, activityId } = req.params;
@@ -353,8 +338,7 @@ exports.deleteActivity = async (req, res) => {
   }
 };
 
-// 🗑️ ✅ NAYA FUNCTION: Clear All Activities for a User
-// @route   DELETE /api/workspaces/activities/global/clear
+
 exports.clearAllActivities = async (req, res) => {
   try {
     const userWorkspaces = await Workspace.find({ 'members.user': req.user.id });

@@ -1,20 +1,19 @@
 const Task = require('../models/Task');
-const Workspace = require('../models/Workspace'); // ✅ REQUIRED FOR GLOBAL TASKS
+const Workspace = require('../models/Workspace'); 
 
-// @desc    Get all tasks across all workspaces the user belongs to (Assigned to them)
-// @route   GET /api/tasks/global/all
+
 exports.getGlobalTasks = async (req, res) => {
   try {
-    // 1. Find all workspaces where the user is a member
+    
     const userWorkspaces = await Workspace.find({ 'members.user': req.user.id });
     const workspaceIds = userWorkspaces.map(ws => ws._id);
 
-    // 2. Fetch tasks that are NOT 'done' AND ONLY ASSIGNED TO CURRENT USER
+    
     const tasks = await Task.find({ 
       workspaceId: { $in: workspaceIds },
       status: { $ne: 'done' },
-      assignee: req.user.id // ✅ STRICT FILTER: Only tasks assigned to the logged-in user
-    }).sort({ dueDate: 1 }).limit(10); // Sort by deadline, limit to 10 upcoming
+      assignee: req.user.id 
+    }).sort({ dueDate: 1 }).limit(10); 
 
     res.status(200).json(tasks);
   } catch (error) {
@@ -22,8 +21,7 @@ exports.getGlobalTasks = async (req, res) => {
   }
 };
 
-// @desc    Get all tasks for a specific workspace
-// @route   GET /api/tasks/:workspaceId
+
 exports.getTasks = async (req, res) => {
   try {
     const { workspaceId } = req.params;
@@ -34,8 +32,7 @@ exports.getTasks = async (req, res) => {
   }
 };
 
-// @desc    Create a new task (Manual or AI)
-// @route   POST /api/tasks
+
 exports.createTask = async (req, res) => {
   try {
     const { title, description, status, priority, dueDate, subTasks, workspaceId, assignee } = req.body;
@@ -46,9 +43,9 @@ exports.createTask = async (req, res) => {
       status: status || 'todo',
       priority: priority || 'medium',
       dueDate,
-      subTasks: subTasks || [], // Sync with frontend 'subTasks' array
+      subTasks: subTasks || [], 
       workspaceId,
-      assignee: assignee || null // ✅ Supports initial assignment if passed
+      assignee: assignee || null 
     });
 
     const savedTask = await newTask.save();
@@ -58,13 +55,12 @@ exports.createTask = async (req, res) => {
   }
 };
 
-// @desc    Update ANY detail of a task (Title, Checkboxes, Date, Assignee, etc.)
-// @route   PUT /api/tasks/:id
+
 exports.updateTask = async (req, res) => {
   try {
     const { id } = req.params;
     
-    // ✅ $set automatically updates only what frontend sends (including assignee)
+    
     const updatedTask = await Task.findByIdAndUpdate(
       id,
       { $set: req.body },
@@ -80,8 +76,7 @@ exports.updateTask = async (req, res) => {
   }
 };
 
-// @desc    Update only task status (For Kanban Drag & Drop)
-// @route   PUT /api/tasks/:id/status
+
 exports.updateTaskStatus = async (req, res) => {
   try {
     const { id } = req.params;
@@ -102,8 +97,7 @@ exports.updateTaskStatus = async (req, res) => {
   }
 };
 
-// @desc    Delete a task
-// @route   DELETE /api/tasks/:id
+
 exports.deleteTask = async (req, res) => {
   try {
     const { id } = req.params;

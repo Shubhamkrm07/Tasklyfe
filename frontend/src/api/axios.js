@@ -1,10 +1,10 @@
 import axios from 'axios';
 
 const API = axios.create({
-  baseURL: 'http://localhost:5000/api', // Apne backend ka URL ensure karein
+  baseURL: 'http://localhost:5000/api', 
 });
 
-// Request Interceptor: Har request se pehle token add karega
+
 API.interceptors.request.use((config) => {
   const token = localStorage.getItem('token');
   if (token) {
@@ -15,7 +15,7 @@ API.interceptors.request.use((config) => {
   return Promise.reject(error);
 });
 
-// Response Interceptor: Agar token expire ho gaya (401), toh logout kar dega
+
 API.interceptors.response.use(
   (response) => response,
   (error) => {

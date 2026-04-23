@@ -19,7 +19,7 @@ const workspaceSchema = new mongoose.Schema({
       },
       role: {
         type: String,
-        default: 'Editor' // Custom roles allowed here
+        default: 'Editor' 
       }
     }
   ],
@@ -54,12 +54,12 @@ const workspaceSchema = new mongoose.Schema({
       }
     }
   ],
-  // 🔔 ✅ FIXED SECTION: Activity Radar Log
+  
   activityLog: [
     {
-      action: { type: String },   // e.g., "completed a task"
-      userName: { type: String }, // e.g., "Aman"
-      type: { type: String },     // 🐛 BUG FIXED HERE: Mongoose ab isko error nahi dega
+      action: { type: String },   
+      userName: { type: String }, 
+      type: { type: String },     
       createdAt: { 
         type: Date, 
         default: Date.now 

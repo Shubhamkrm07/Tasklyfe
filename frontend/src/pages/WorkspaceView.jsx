@@ -461,7 +461,7 @@ const WorkspaceView = () => {
                   </div>
                 )}
 
-                {/* 💬 CHAT SECTION */}
+                
                 {activeTab === 'chat' && (
                 <div className="h-full w-full max-w-3xl mx-auto flex flex-col bg-white rounded-2xl shadow-sm border border-gray-200 overflow-hidden flex-1 relative">
                     <div className="bg-gray-50 px-6 py-4 border-b border-gray-200 shrink-0 z-10"><h2 className="font-bold text-gray-700">Team Chat</h2></div>
@@ -472,7 +472,7 @@ const WorkspaceView = () => {
                             <div key={msg.messageId || idx} className={`flex flex-col relative ${isMe ? 'items-end' : 'items-start'}`}>
                                 <span className="text-[10px] text-gray-400 font-bold mb-1 ml-1">{msg.sender}</span>
                                 
-                                {/* ✅ UPDATE: Click ab sab messages pe allow hai (isMe hata diya logic se) */}
+                                
                                 <div 
                                   className={`group relative px-4 py-2 rounded-2xl max-w-[80%] md:max-w-[70%] text-sm shadow-sm cursor-pointer transition-transform active:scale-[0.98] ${isMe ? 'bg-blue-600 text-white rounded-br-none' : 'bg-white border border-gray-200 text-gray-800 rounded-bl-none hover:bg-gray-50'}`} 
                                   onClick={(e) => { 
@@ -484,16 +484,16 @@ const WorkspaceView = () => {
                                   {msg.fileType === 'document' && <a href={msg.fileUrl} target="_blank" rel="noopener noreferrer" className="flex items-center gap-2 bg-black/10 p-2 rounded-lg mb-2 text-inherit"><span className="underline truncate">{msg.text}</span></a>}
                                   {msg.fileType !== 'document' && <div>{renderMessageText(msg.text)}</div>}
                                   
-                                  {/* ✅ UPDATE: Dynamic Dropdown Positioning based on isMe */}
+                                  
                                   {activeMessageMenu === msg.messageId && (
                                       <div className={`absolute top-10 ${isMe ? 'right-0' : 'left-0'} bg-white border border-gray-100 rounded-xl shadow-2xl w-56 z-50 overflow-hidden text-gray-800 animate-in fade-in zoom-in-95 duration-200`}>
                                         <div className="p-1.5">
-                                            {/* Option 1: Delete For Me (Sabke liye aayega) */}
+                                            
                                             <button onClick={(e) => { e.stopPropagation(); handleDeleteForMe(msg.messageId); }} className="w-full text-left px-3 py-2.5 rounded-lg text-sm hover:bg-gray-50 transition-colors flex flex-col group">
                                               <span className="font-bold text-gray-700 flex items-center gap-2"><span className="opacity-70">👤</span> Delete for me</span>
                                             </button>
                                             
-                                            {/* Option 2: Delete For Everyone (Sirf isMe wale ke liye aayega) */}
+                                            
                                             {isMe && (
                                               <>
                                                 <div className="h-px bg-gray-100 my-1 mx-2"></div>
@@ -565,7 +565,7 @@ const WorkspaceView = () => {
             </div>
         </div>
 
-        {/* RIGHT SIDEBAR */}
+        
         <div className="w-72 bg-white border-l border-gray-200 hidden md:flex flex-col shrink-0 z-10 shadow-sm h-full">
             <div className="p-5 border-b border-gray-100 shrink-0"><h3 className="text-xs font-bold text-gray-400 uppercase tracking-widest mb-1">Team Directory</h3><p className="text-sm text-gray-800 font-bold">{workspaceMembers.length} Active Members</p>{isCurrentUserAdmin && <span className="inline-block mt-2 text-[10px] bg-purple-100 text-purple-700 font-bold px-2 py-1 rounded">👑 You are Admin</span>}</div>
             <div className="flex-1 overflow-y-auto p-3 space-y-2">

@@ -2,12 +2,12 @@ import { useState } from 'react';
 import { useNavigate, Link } from 'react-router-dom';
 import API from '../api/axios';
 import toast, { Toaster } from 'react-hot-toast';
-import { Eye, EyeOff } from 'lucide-react'; // ✅ NAYA: Icons import kiye
+import { Eye, EyeOff } from 'lucide-react'; 
 
 const Register = () => {
   const [formData, setFormData] = useState({ name: '', email: '', password: '' });
   const [isSubmitting, setIsSubmitting] = useState(false);
-  const [showPassword, setShowPassword] = useState(false); // ✅ NAYA: Password toggle state
+  const [showPassword, setShowPassword] = useState(false); 
   const navigate = useNavigate();
 
   const handleSubmit = async (e) => {
@@ -26,24 +26,24 @@ const Register = () => {
   };
 
   return (
-    // ✅ 1. min-h-screen aur flex-col add kiya taaki footer hamesha bottom pe rahe
+    
     <div className="min-h-screen bg-[#0A0A0B] flex flex-col items-center relative overflow-hidden font-sans">
       <Toaster />
       
-      {/* 🌌 Background Decor */}
+      
       <div className="absolute top-[-10%] right-[-10%] w-[40%] h-[40%] bg-blue-600/20 blur-[120px] rounded-full pointer-events-none"></div>
       <div className="absolute bottom-[-10%] left-[-10%] w-[40%] h-[40%] bg-indigo-600/10 blur-[120px] rounded-full pointer-events-none"></div>
 
-      {/* Main Content Area */}
+      
       <div className="flex-1 w-full flex flex-col justify-center items-center p-6 relative z-10">
         <div className="w-full max-w-md">
-          {/* Logo Section */}
+          
           <div className="flex flex-col items-center mb-10">
             <h1 className="text-white text-3xl font-black tracking-tighter uppercase">Join <span className="text-blue-500 text-4xl">.</span> Tasklyfe</h1>
             <p className="text-gray-500 text-[10px] font-black uppercase tracking-widest mt-2">Start collaborating with AI power</p>
           </div>
 
-          {/* Registration Card */}
+          
           <div className="bg-white/5 backdrop-blur-xl border border-white/10 p-10 rounded-[2.5rem] shadow-2xl">
             <form onSubmit={handleSubmit} className="space-y-5">
               <div className="space-y-2">
@@ -70,7 +70,7 @@ const Register = () => {
 
               <div className="space-y-2">
                 <label className="text-[10px] font-black text-gray-400 uppercase tracking-widest ml-1">Password</label>
-                {/* ✅ NAYA: Password field with toggle button */}
+                
                 <div className="relative">
                   <input 
                     required 
@@ -108,7 +108,7 @@ const Register = () => {
         </div>
       </div>
 
-      {/* ✅ 2. Premium Slim Footer Add Kiya */}
+      
       <footer className="w-full h-10 border-t border-white/5 flex items-center justify-center shrink-0 z-30 bg-black/20 backdrop-blur-sm mt-auto relative">
         <p className="text-[11px] font-black text-gray-500 uppercase tracking-[0.2em]">
           @Team CSK

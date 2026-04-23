@@ -4,26 +4,26 @@ const mongoose = require('mongoose');
 const cors = require('cors');
 const http = require('http');
 const { Server } = require('socket.io');
-const path = require('path'); // ✅ Required for static file serving
+const path = require('path'); 
 
-// Workspace Model (Socket DB updates ke liye zaroori hai)
+
 const Workspace = require('./models/Workspace'); 
 
-// Routes Imports
+
 const authRoutes = require('./routes/authRoutes');
 const workspaceRoutes = require('./routes/workspaceRoutes');
 const taskRoutes = require('./routes/taskRoutes');
 const aiRoutes = require('./routes/aiRoutes');
-const uploadRoutes = require('./routes/uploadRoutes'); // ✅ Upload Route Import
+const uploadRoutes = require('./routes/uploadRoutes'); 
 
 const app = express();
 app.use(cors());
 app.use(express.json());
 
-// ✅ 1. Static Folder Setup: Frontend ko images aur files dikhane ke liye
+
 app.use('/uploads', express.static(path.join(__dirname, 'uploads')));
 
-// Server & Socket.io setup
+
 const server = http.createServer(app);
 const io = new Server(server, {
   cors: {
@@ -32,19 +32,19 @@ const io = new Server(server, {
   }
 });
 
-// 🔌 --- SOCKET.IO LOGIC --- 🔌
+
 io.on('connection', (socket) => {
   console.log('User connected to socket:', socket.id);
 
-  // 1. Join Workspace Room
+ 
   socket.on('join_workspace', (workspaceId) => {
     socket.join(workspaceId);
   });
 
-  // 2. Chat Message & 📁 FILE/LINK AUTO-SAVE LOGIC
+  
   socket.on('send_message', async (data) => {
     try {
-      // Step A: Save message to Chat History
+      
       await Workspace.findByIdAndUpdate(
         data.workspaceId,
         {
@@ -60,21 +60,21 @@ io.on('connection', (socket) => {
         }
       );
 
-      // Step B: Agar Message mein File hai, toh use "Files" section mein save karo
+      
       if (data.fileUrl) {
         await Workspace.findByIdAndUpdate(data.workspaceId, {
           $push: {
             files: {
-              name: data.text || 'Uploaded File', // File ka naam
+              name: data.text || 'Uploaded File', 
               url: data.fileUrl,
-              type: data.fileType || 'document',  // 'image' ya 'document'
+              type: data.fileType || 'document',  
               sender: data.sender
             }
           }
         });
       }
 
-      // Step C: Agar text message mein koi Link hai, toh use extract karke "Links" mein save karo
+      
       if (data.text) {
         const urlRegex = /(https?:\/\/[^\s]+)/g;
         const links = data.text.match(urlRegex);
@@ -95,7 +95,7 @@ io.on('connection', (socket) => {
         }
       }
 
-      // Step D: Broadcast message to everyone in the workspace
+      
       io.to(data.workspaceId).emit('receive_message', data);
       
     } catch (error) {
@@ -103,7 +103,7 @@ io.on('connection', (socket) => {
     }
   });
 
-  // 3. Delete Message Logic
+  
   socket.on('delete_message_everyone', async (data) => {
     try {
       await Workspace.findByIdAndUpdate(
@@ -127,7 +127,7 @@ io.on('connection', (socket) => {
     }
   });
 
-  // 4. Kanban Board Updates
+ 
   socket.on('task_moved', (data) => {
     socket.to(data.workspaceId).emit('update_board', data);
   });
@@ -136,7 +136,7 @@ io.on('connection', (socket) => {
     socket.to(data.workspaceId).emit('update_task_ui', data);
   });
 
-  // 5. Docs/Notes Real-time Update
+  
   socket.on('update_note', async (data) => {
     try {
       await Workspace.findByIdAndUpdate(data.workspaceId, { noteContent: data.content });
@@ -146,14 +146,14 @@ io.on('connection', (socket) => {
     }
   });
 
-  // 6. Delete Workspace Broadcast
+  
   socket.on('delete_workspace', (workspaceId) => {
     socket.to(workspaceId).emit('workspace_deleted_broadcast');
   });
 
-  // 🔔 7. NAYA: Dashboard Radar Refresh Signal
+  
   socket.on('log_dashboard_activity', (workspaceId) => {
-    // Ye line us workspace se jude saare users ke dashboard ko refresh ka signal degi
+    
     io.to(workspaceId).emit('refresh_radar');
   });
 
@@ -162,14 +162,14 @@ io.on('connection', (socket) => {
   });
 });
 
-// 🌐 --- REST API ROUTES --- 🌐
+
 app.use('/api/auth', authRoutes);
 app.use('/api/workspaces', workspaceRoutes);
 app.use('/api/tasks', taskRoutes);
 app.use('/api/ai', aiRoutes);
-app.use('/api/upload', uploadRoutes); // ✅ 2. Naya Upload Route connected
+app.use('/api/upload', uploadRoutes); 
 
-// 🗄️ --- DATABASE CONNECTION & SERVER START --- 🗄️
+
 mongoose.connect(process.env.MONGO_URI)
   .then(() => {
     console.log("Connected to MongoDB Database ✅");

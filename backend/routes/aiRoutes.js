@@ -4,7 +4,7 @@ const Groq = require('groq-sdk');
 
 const groq = new Groq({ apiKey: process.env.GROQ_API_KEY });
 
-// 1. Existing Task Generation Route
+
 router.post('/generate-task', async (req, res) => {
     const { prompt } = req.body;
     if (!prompt) return res.status(400).json({ message: "Prompt required" });
@@ -36,17 +36,17 @@ router.post('/generate-task', async (req, res) => {
     }
 });
 
-// ✅ 2. NAYA ROUTE: AI Daily Briefing
+
 router.post('/daily-briefing', async (req, res) => {
     const { tasks, userName } = req.body;
 
-    // Agar task hi nahi hai, toh AI ki zaroorat nahi
+    
     if (!tasks || tasks.length === 0) {
         return res.status(200).json({ briefing: `Good Morning ${userName}! You have no pending tasks today. Enjoy your day or create a new project!` });
     }
 
     try {
-        // Sirf important data AI ko bhejenge taaki token limit cross na ho
+        
         const taskSummary = tasks.map(t => `- ${t.title} (Priority: ${t.priority}, Due: ${t.dueDate ? t.dueDate.split('T')[0] : 'None'})`).join('\n');
 
         const chatCompletion = await groq.chat.completions.create({

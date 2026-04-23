@@ -1,10 +1,10 @@
 const express = require('express');
 const router = express.Router();
 const { registerUser, loginUser, getUserProfile } = require('../controllers/authController');
-const authMiddleware = require('../middleware/authMiddleware'); // Yeh hum agle step mein banayenge
+const authMiddleware = require('../middleware/authMiddleware'); 
 
 router.post('/register', registerUser);
 router.post('/login', loginUser);
-router.get('/me', authMiddleware, getUserProfile); // Protected route
+router.get('/me', authMiddleware, getUserProfile); 
 
 module.exports = router;

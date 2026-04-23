@@ -6,7 +6,7 @@ import {
 
 const Landing = () => {
   
-  // Smooth scroll feature ke liye function
+  
   const scrollToFeatures = (e) => {
     e.preventDefault();
     const featuresSection = document.getElementById('features');
@@ -18,11 +18,11 @@ const Landing = () => {
   return (
     <div className="min-h-screen bg-[#0A0A0B] font-sans text-white overflow-x-hidden selection:bg-blue-500/30 selection:text-blue-200">
       
-      {/* 🌌 Ambient Background Glows */}
+      
       <div className="fixed top-[-20%] left-[-10%] w-[50%] h-[50%] bg-blue-600/10 blur-[150px] rounded-full pointer-events-none"></div>
       <div className="fixed bottom-[-20%] right-[-10%] w-[50%] h-[50%] bg-purple-600/10 blur-[150px] rounded-full pointer-events-none"></div>
 
-      {/* 🧭 NAVBAR */}
+      
       <nav className="fixed top-0 w-full z-50 bg-[#0A0A0B]/80 backdrop-blur-xl border-b border-white/5 transition-all">
         <div className="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between">
           <div className="flex items-center gap-3">
@@ -46,7 +46,7 @@ const Landing = () => {
         </div>
       </nav>
 
-      {/* 🚀 HERO SECTION */}
+      
       <section className="relative pt-40 pb-20 px-6 z-10 flex flex-col items-center text-center">
         <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-white/5 border border-white/10 text-blue-400 text-[10px] font-black uppercase tracking-widest mb-8 animate-in fade-in slide-in-from-bottom-4 duration-700">
           <Sparkles size={12} /> Meet The Future of Work
@@ -72,7 +72,7 @@ const Landing = () => {
           </a>
         </div>
 
-        {/* Fake App Mockup Preview */}
+        
         <div className="mt-20 w-full max-w-5xl rounded-[2rem] border border-white/10 bg-[#121214] shadow-2xl overflow-hidden relative animate-in fade-in slide-in-from-bottom-12 duration-1000 delay-500">
           <div className="absolute inset-0 bg-gradient-to-t from-[#0A0A0B] via-transparent to-transparent z-10 pointer-events-none"></div>
           <div className="h-12 border-b border-white/5 flex items-center px-6 gap-2 bg-white/[0.02]">
@@ -93,7 +93,7 @@ const Landing = () => {
         </div>
       </section>
 
-      {/* 🌟 FEATURES SECTION */}
+      
       <section id="features" className="py-32 px-6 relative z-10 bg-[#0A0A0B]">
         <div className="max-w-7xl mx-auto">
           <div className="text-center mb-20">
@@ -103,7 +103,7 @@ const Landing = () => {
 
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
             
-            {/* Feature 1 */}
+            
             <div className="bg-white/5 border border-white/5 hover:border-blue-500/30 p-8 rounded-[2rem] transition-all group hover:-translate-y-2">
               <div className="h-14 w-14 bg-blue-500/10 rounded-2xl flex items-center justify-center text-blue-400 mb-6 group-hover:scale-110 transition-transform group-hover:bg-blue-500 group-hover:text-white">
                 <Bot size={28} />
@@ -114,7 +114,7 @@ const Landing = () => {
               </p>
             </div>
 
-            {/* Feature 2 */}
+            
             <div className="bg-white/5 border border-white/5 hover:border-emerald-500/30 p-8 rounded-[2rem] transition-all group hover:-translate-y-2">
               <div className="h-14 w-14 bg-emerald-500/10 rounded-2xl flex items-center justify-center text-emerald-400 mb-6 group-hover:scale-110 transition-transform group-hover:bg-emerald-500 group-hover:text-white">
                 <Activity size={28} />
@@ -125,7 +125,7 @@ const Landing = () => {
               </p>
             </div>
 
-            {/* Feature 3 */}
+           
             <div className="bg-white/5 border border-white/5 hover:border-purple-500/30 p-8 rounded-[2rem] transition-all group hover:-translate-y-2">
               <div className="h-14 w-14 bg-purple-500/10 rounded-2xl flex items-center justify-center text-purple-400 mb-6 group-hover:scale-110 transition-transform group-hover:bg-purple-500 group-hover:text-white">
                 <LayoutDashboard size={28} />
@@ -136,7 +136,7 @@ const Landing = () => {
               </p>
             </div>
 
-            {/* Feature 4 */}
+            
             <div className="bg-white/5 border border-white/5 hover:border-pink-500/30 p-8 rounded-[2rem] transition-all group hover:-translate-y-2">
               <div className="h-14 w-14 bg-pink-500/10 rounded-2xl flex items-center justify-center text-pink-400 mb-6 group-hover:scale-110 transition-transform group-hover:bg-pink-500 group-hover:text-white">
                 <MessageSquare size={28} />
@@ -147,7 +147,7 @@ const Landing = () => {
               </p>
             </div>
 
-            {/* Feature 5 */}
+            
             <div className="bg-white/5 border border-white/5 hover:border-orange-500/30 p-8 rounded-[2rem] transition-all group hover:-translate-y-2">
               <div className="h-14 w-14 bg-orange-500/10 rounded-2xl flex items-center justify-center text-orange-400 mb-6 group-hover:scale-110 transition-transform group-hover:bg-orange-500 group-hover:text-white">
                 <FileText size={28} />
@@ -158,7 +158,7 @@ const Landing = () => {
               </p>
             </div>
 
-            {/* Feature 6 */}
+            
             <div className="bg-white/5 border border-white/5 hover:border-yellow-500/30 p-8 rounded-[2rem] transition-all group hover:-translate-y-2">
               <div className="h-14 w-14 bg-yellow-500/10 rounded-2xl flex items-center justify-center text-yellow-400 mb-6 group-hover:scale-110 transition-transform group-hover:bg-yellow-500 group-hover:text-white">
                 <ShieldCheck size={28} />
@@ -173,7 +173,7 @@ const Landing = () => {
         </div>
       </section>
 
-      {/* 🚀 BOTTOM CTA SECTION */}
+      
       <section className="py-24 px-6 relative z-10">
         <div className="max-w-5xl mx-auto bg-gradient-to-br from-blue-900/40 to-purple-900/40 border border-white/10 rounded-[3rem] p-12 md:p-20 text-center relative overflow-hidden">
           <div className="absolute inset-0 bg-[url('https://www.transparenttextures.com/patterns/cubes.png')] opacity-10"></div>
@@ -185,7 +185,7 @@ const Landing = () => {
         </div>
       </section>
 
-      {/* 👣 FOOTER */}
+      
       <footer className="w-full py-8 border-t border-white/5 flex items-center justify-center shrink-0 z-30 bg-[#0A0A0B]">
         <p className="text-xs font-black text-gray-500 uppercase tracking-[0.2em] hover:text-white transition-colors cursor-default">
           @Team CSK
